@@ -138,6 +138,7 @@ public class HomeController : Controller
         
         // rest omitted
     }
+}
 ```
 
 #### HTTP context extension methods
