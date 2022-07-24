@@ -34,4 +34,26 @@ services.AddClientCredentialsTokenManagement()
     });
 ```
 
+#### HTTP Client Factory
+You can register HTTP clients with the factory that will automatically use the above client definitions to request and use access tokens.
+
+The following code registers an HTTP client called `invoices` to automatically use the `invoice.client` definition:
+
+```cs
+services.AddClientCredentialsHttpClient("invoices", "invoice.client", client =>
+{
+    client.BaseAddress = new Uri("https://apis.mycompanym.com/invoice/");
+});
+```
+
+You can also register a token client definition with a typed HTTP client factory client, e.g.:
+
+```cs
+services.AddHttpClient<CatalogClient>(client =>
+    {
+        client.BaseAddress = new Uri("https://apis.mycompanym.com/catalog/");
+    })
+    .AddClientCredentialsTokenHandler("catalog.client");
+```
+
 ### Usage
