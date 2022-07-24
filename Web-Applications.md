@@ -63,6 +63,7 @@ builder.Services.AddAuthentication(options =>
         };
     });
 
+// adds services for token management
 builder.Services.AddOpenIdConnectAccessTokenManagement();
 
 ```
