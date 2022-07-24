@@ -92,3 +92,33 @@ public class WorkerManual : BackgroundService
     }
 }
 ```
+
+#### HTTP factory
+If you have setup HTTP clients in the HTTP factory, then no token related code is needed at all, e.g.:
+
+```cs
+public class WorkerHttpClient : BackgroundService
+{
+    private readonly ILogger<WorkerHttpClient> _logger;
+    private readonly IHttpClientFactory _clientFactory;
+
+    public WorkerHttpClient(ILogger<WorkerHttpClient> logger, IHttpClientFactory factory)
+    {
+        _logger = logger;
+        _clientFactory = factory;
+    }
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        while (!stoppingToken.IsCancellationRequested)
+        {
+            var client = _clientFactory.CreateClient("invoices");
+            var response = await client.GetAsync("test", stoppingToken);
+
+            // rest omitted
+        }
+    }
+}
+```
+
+**remark** The clients in the factory have a message handler attached to it that automatically re-tries the request in case of a 401 response code. The request get re-sent with a newly requested access token. If this still results in a 401, the response is returned to the caller.
