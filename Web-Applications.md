@@ -67,3 +67,31 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddOpenIdConnectAccessTokenManagement();
 
 ```
+
+#### HTTP client factory
+Similar to the worker service support, you can register HTTP clients that automatically send the access token of the current user when making API calls. The message handler plumbing associated with those HTTP clients will try to make sure, the access token is always valid and not expired.
+
+```cs
+// registers HTTP client that uses the managed user access token
+builder.Services.AddUserAccessTokenHttpClient("user_client",
+    configureClient: client => { client.BaseAddress = new Uri("https://api.company.com/invoices/"); });
+```
+
+This could be also a typed client:
+
+```cs
+// registers a typed HTTP client with token management support
+builder.Services.AddHttpClient<InvoiceClient>(client =>
+    {
+        client.BaseAddress = new Uri("https://api.company.com/invoices/");
+    })
+    .AddUserAccessTokenHandler();
+```
+
+Of course, the ASP.NET Core web application host could also do machine to machine API calls that are independent of a user. In this case all the token client configuration can be inferred from the OpenID Connect handler configuration. The following registers an HTTP client that uses a client credentials token for outgoing calls:
+
+```cs
+// registers HTTP client that uses the managed client access token
+builder.Services.AddClientAccessTokenHttpClient("masterdata.client",
+    configureClient: client => { client.BaseAddress = new Uri("https://api.company.com/masterdata/"); });
+```
