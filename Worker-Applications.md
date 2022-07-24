@@ -46,7 +46,7 @@ services.AddClientCredentialsHttpClient("invoices", "invoice.client", client =>
 });
 ```
 
-You can also register a token client definition with a typed HTTP client factory client, e.g.:
+You can also setup a typed HTTP client to use a token client definition, e.g.:
 
 ```cs
 services.AddHttpClient<CatalogClient>(client =>
