@@ -57,3 +57,38 @@ services.AddHttpClient<CatalogClient>(client =>
 ```
 
 ### Usage
+There are two fundamental ways to interact with token management - manually, or via the HTTP factory.
+
+#### Manual
+You can retrieve the current access token for a given token client via `IClientCredentialsTokenManagementService.GetAccessTokenAsync`.
+
+```cs
+public class WorkerManual : BackgroundService
+{
+    private readonly IHttpClientFactory _clientFactory;
+    private readonly IClientCredentialsTokenManagementService _tokenManagementService;
+
+    public WorkerManualIHttpClientFactory factory, IClientCredentialsTokenManagementService tokenManagementService)
+    {
+        _clientFactory = factory;
+        _tokenManagementService = tokenManagementService;
+    }
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {          
+        while (!stoppingToken.IsCancellationRequested)
+        {
+            var client = _clientFactory.CreateClient();
+            client.BaseAddress = new Uri("https://demo.duendesoftware.com/api/");
+            
+            // get access token for client and set on HttpClient
+            var token = await _tokenManagementService.GetAccessTokenAsync("catalog.client");
+            client.SetBearerToken(token.Value);
+            
+            var response = await client.GetAsync("list", stoppingToken);
+                
+            // rest omitted
+        }
+    }
+}
+```
