@@ -42,7 +42,7 @@ The following code registers an HTTP client called `invoices` to automatically u
 ```cs
 services.AddClientCredentialsHttpClient("invoices", "invoice.client", client =>
 {
-    client.BaseAddress = new Uri("https://apis.mycompanym.com/invoice/");
+    client.BaseAddress = new Uri("https://apis.company.com/invoice/");
 });
 ```
 
@@ -51,7 +51,7 @@ You can also setup a typed HTTP client to use a token client definition, e.g.:
 ```cs
 services.AddHttpClient<CatalogClient>(client =>
     {
-        client.BaseAddress = new Uri("https://apis.mycompanym.com/catalog/");
+        client.BaseAddress = new Uri("https://apis.company.com/catalog/");
     })
     .AddClientCredentialsTokenHandler("catalog.client");
 ```
