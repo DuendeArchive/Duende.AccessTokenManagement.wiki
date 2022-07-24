@@ -95,3 +95,13 @@ Of course, the ASP.NET Core web application host could also do machine to machin
 builder.Services.AddClientAccessTokenHttpClient("masterdata.client",
     configureClient: client => { client.BaseAddress = new Uri("https://api.company.com/masterdata/"); });
 ```
+
+..and as a typed client:
+
+```cs
+builder.Services.AddHttpClient<MasterDataClient>(client =>
+    {
+        client.BaseAddress = new Uri("https://api.company.com/masterdata/");
+    })
+    .AddClientAccessTokenHandler();
+```
