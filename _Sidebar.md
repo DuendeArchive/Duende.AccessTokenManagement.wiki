@@ -1,4 +1,4 @@
 ### Scenarios
 
-* [Worker Applications](web-applications)
-* Web applications
+* [Worker Applications](worker-applications)
+* [Web applications](web-applications)
