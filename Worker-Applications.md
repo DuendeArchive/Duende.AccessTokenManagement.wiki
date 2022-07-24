@@ -79,7 +79,7 @@ public class WorkerManual : BackgroundService
         while (!stoppingToken.IsCancellationRequested)
         {
             var client = _clientFactory.CreateClient();
-            client.BaseAddress = new Uri("https://demo.duendesoftware.com/api/");
+            client.BaseAddress = new Uri("https://apis.company.com/catalog/");
             
             // get access token for client and set on HttpClient
             var token = await _tokenManagementService.GetAccessTokenAsync("catalog.client");
@@ -121,4 +121,4 @@ public class WorkerHttpClient : BackgroundService
 }
 ```
 
-**remark** The clients in the factory have a message handler attached to it that automatically re-tries the request in case of a 401 response code. The request get re-sent with a newly requested access token. If this still results in a 401, the response is returned to the caller.
+**remark** The clients in the factory have a message handler attached to them that automatically re-tries the request in case of a 401 response code. The request get re-sent with a newly requested access token. If this still results in a 401, the response is returned to the caller.
