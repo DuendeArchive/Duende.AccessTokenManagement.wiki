@@ -8,7 +8,7 @@ While many of the details can be customized, by default the following is assumed
 * OpenID Connect authentication handler for authentication and access token requests against an OpenID Connect compliant token service
 * the token service returns a refresh token
 
-#### Setup
+### Setup
 By default, the token management library will use the ASP.NET Core default authentication handler for token store (this is typically the cookie handler and its authentication session), and the default challenge scheme to deriving token client configuration for refreshing tokens or requesting client credential tokens (this is typically the OpenID Connect handler pointing to your trusted authority).
 
 ```cs
@@ -73,7 +73,7 @@ Similar to the worker service support, you can register HTTP clients that automa
 
 ```cs
 // registers HTTP client that uses the managed user access token
-builder.Services.AddUserAccessTokenHttpClient("user_client",
+builder.Services.AddUserAccessTokenHttpClient("invoice.client",
     configureClient: client => { client.BaseAddress = new Uri("https://api.company.com/invoices/"); });
 ```
 
@@ -104,4 +104,84 @@ builder.Services.AddHttpClient<MasterDataClient>(client =>
         client.BaseAddress = new Uri("https://api.company.com/masterdata/");
     })
     .AddClientAccessTokenHandler();
+```
+
+### Usage
+There are three ways to interact with the token management service:
+
+* manually
+* HTTP context extension methods
+* HTTP client factory
+
+#### Manually
+You can get the current user and client access token manually by writing code against the `IUserTokenManagementService`.
+
+```cs
+public class HomeController : Controller
+{
+    private readonly IHttpClientFactory _httpClientFactory;
+    private readonly IUserTokenManagementService _tokenManagementService;
+
+    public HomeController(IHttpClientFactory httpClientFactory, IUserTokenManagementService tokenManagementService)
+    {
+        _httpClientFactory = httpClientFactory;
+        _tokenManagementService = tokenManagementService;
+    }
+
+    public async Task<IActionResult> CallApi()
+    {
+        var token = await _tokenManagementService.GetAccessTokenAsync(User);
+        var client = _httpClientFactory.CreateClient();
+        client.SetBearerToken(token.Value);
+            
+        var response = await client.GetAsync("https://api.company.com/invoices");
+        
+        // rest omitted
+    }
+```
+
+#### HTTP context extension methods
+There are three extension methods on the HTTP context that simplify interaction with the token management service:
+
+* GetUserAccessTokenAsync - returns an access token representing the user. If the current access token is expired, it will be refreshed.
+* GetClientAccessTokenAsync - returns an access token representing the client. If the current access token is expired, a new one will be requested
+* RevokeRefreshTokenAsync - revokes the refresh token
+
+```cs
+public async Task<IActionResult> CallApi()
+{
+    var token = await HttpContext.GetUserAccessTokenAsync();
+    var client = _httpClientFactory.CreateClient();
+    client.SetBearerToken(token.Value);
+        
+    var response = await client.GetAsync("https://api.company.com/invoices");
+    ViewBag.Json = PrettyPrint(response);
+
+    return View("CallApi");
+}
+```
+
+#### HTTP client factory
+Last but not least, if you registered clients with the factory, you can simply use them. They will try to make sure that a current access token is always sent along. If that is not possible, ultimately a 401 will be returned to the calling code.
+
+```cs
+public async Task<IActionResult> CallApi()
+{
+    var client = _httpClientFactory.CreateClient("invoice.client");
+
+    var response = await client.GetAsync("list");
+    
+    // rest omitted
+}
+```
+
+...or for a typed client:
+
+```cs
+public async Task<IActionResult> CallApi([FromServices] InvoiceClient client)
+{
+    var response = await client.GetList();
+    
+    // rest omitted
+}
 ```
