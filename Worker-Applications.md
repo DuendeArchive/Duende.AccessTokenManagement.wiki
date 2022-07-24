@@ -16,7 +16,7 @@ You can add the necessary services to the DI system by calling `services.AddClie
 services.AddClientCredentialsTokenManagement()
     .AddClient("catalog.client", client =>
     {
-        client.Address = "https://demo.duendesoftware.com/connect/token";
+        client.TokenEndpoint = "https://demo.duendesoftware.com/connect/token";
 
         client.ClientId = "6f59b670-990f-4ef7-856f-0dd584ed1fac";
         client.ClientSecret = "d0c17c6a-ba47-4654-a874-f6d576cdf799";
@@ -25,7 +25,7 @@ services.AddClientCredentialsTokenManagement()
     })
     .AddClient("invoice.client", client =>
     {
-        client.Address = "https://demo.duendesoftware.com/connect/token";
+        client.TokenEndpoint = "https://demo.duendesoftware.com/connect/token";
 
         client.ClientId = "ff8ac57f-5ade-47f1-b8cd-4c2424672351";
         client.ClientSecret = "4dbbf8ec-d62a-4639-b0db-aa5357a0cf46";
