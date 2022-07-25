@@ -10,7 +10,7 @@ Have a look for the `Worker` project in the samples folder for running code.
 ### Setup
 Start by adding a reference to the `Duende.AccessTokenManagement` Nuget package to your application.
 
-You can add the necessary services to the DI system by calling `AddClientCredentialsTokenManagement()`. After that you can add one or more named client definition by calling `AddClient`.
+You can add the necessary services to the DI system by calling `AddClientCredentialsTokenManagement()`. After that you can add one or more named client definitions by calling `AddClient`.
 
 ```cs
 services.AddClientCredentialsTokenManagement()
