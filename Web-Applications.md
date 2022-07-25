@@ -73,7 +73,7 @@ Similar to the worker service support, you can register HTTP clients that automa
 
 ```cs
 // registers HTTP client that uses the managed user access token
-builder.Services.AddUserAccessTokenHttpClient("invoice.client",
+builder.Services.AddUserAccessTokenHttpClient("invoices",
     configureClient: client => { client.BaseAddress = new Uri("https://api.company.com/invoices/"); });
 ```
 
@@ -156,9 +156,8 @@ public async Task<IActionResult> CallApi()
     client.SetBearerToken(token.Value);
         
     var response = await client.GetAsync("https://api.company.com/invoices");
-    ViewBag.Json = PrettyPrint(response);
-
-    return View("CallApi");
+    
+    // rest omitted
 }
 ```
 
@@ -168,7 +167,7 @@ Last but not least, if you registered clients with the factory, you can simply u
 ```cs
 public async Task<IActionResult> CallApi()
 {
-    var client = _httpClientFactory.CreateClient("invoice.client");
+    var client = _httpClientFactory.CreateClient("invoices");
 
     var response = await client.GetAsync("list");
     
