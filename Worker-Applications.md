@@ -5,7 +5,7 @@ The access tokens need to be requested and cached (either locally or shared betw
 
 The actual business code should not need to be aware of any of this.
 
-The following snippets are from the `Worker` project that can be found in the samples folder.
+Have a look for the `Worker` project in the samples folder for running code.
 
 ### Setup
 Start by adding a reference to the `Duende.AccessTokenManagement` Nuget package to your application.
