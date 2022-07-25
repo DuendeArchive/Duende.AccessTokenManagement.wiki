@@ -144,9 +144,9 @@ public class HomeController : Controller
 #### HTTP context extension methods
 There are three extension methods on the HTTP context that simplify interaction with the token management service:
 
-* GetUserAccessTokenAsync - returns an access token representing the user. If the current access token is expired, it will be refreshed.
-* GetClientAccessTokenAsync - returns an access token representing the client. If the current access token is expired, a new one will be requested
-* RevokeRefreshTokenAsync - revokes the refresh token
+* `GetUserAccessTokenAsync` - returns an access token representing the user. If the current access token is expired, it will be refreshed.
+* `GetClientAccessTokenAsync` - returns an access token representing the client. If the current access token is expired, a new one will be requested
+* `RevokeRefreshTokenAsync` - revokes the refresh token
 
 ```cs
 public async Task<IActionResult> CallApi()
