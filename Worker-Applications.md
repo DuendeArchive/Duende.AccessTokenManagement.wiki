@@ -13,6 +13,9 @@ Start by adding a reference to the `Duende.AccessTokenManagement` Nuget package 
 You can add the necessary services to the DI system by calling `AddClientCredentialsTokenManagement()`. After that you can add one or more named client definitions by calling `AddClient`.
 
 ```cs
+// default cache
+services.AddDistributedMemoryCache();
+
 services.AddClientCredentialsTokenManagement()
     .AddClient("catalog.client", client =>
     {
