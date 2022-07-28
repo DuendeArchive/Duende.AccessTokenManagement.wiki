@@ -85,7 +85,7 @@ services.AddSingleton<IConfigureOptions<ClientCredentialsClient>,
 
 #### Backchannel communication
 
-By default all backchannel communication will be done using a named client from the HTTP client factory. The name is `Duende.AccessTokenManagement.BackChannelHttpClient` which is also a constant called `AccessTokenManagementDefaults.BackChannelHttpClientName`.
+By default all backchannel communication will be done using a named client from the HTTP client factory. The name is `Duende.AccessTokenManagement.BackChannelHttpClient` which is also a constant called `ClientCredentialsTokenManagementDefaults.BackChannelHttpClientName`.
 
 You can register your own HTTP client with the factory using the above name and thus provide your own custom HTTP client.
 
