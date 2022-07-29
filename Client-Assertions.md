@@ -18,12 +18,12 @@ public class ClientAssertionService : IClientAssertionService
     public Task<ClientAssertion?> GetClientAssertionAsync(
       string clientName, ClientCredentialsTokenRequestParameters? parameters = null)
     {
-      	// load key
-      	var credential = GetSigningCredential();
-      
         if (clientName == "invoice")
         {
             var options = _options.Get(clientName);
+
+            // load key
+      	    var credential = GetSigningCredential();
             
             var descriptor = new SecurityTokenDescriptor
             {
