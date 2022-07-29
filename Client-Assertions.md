@@ -22,15 +22,12 @@ public class ClientAssertionService : IClientAssertionService
         {
             var options = _options.Get(clientName);
 
-            // load key
-      	    var credential = GetSigningCredential();
-            
             var descriptor = new SecurityTokenDescriptor
             {
                 Issuer = options.ClientId,
                 Audience = options.TokenEndpoint,
                 Expires = DateTime.UtcNow.AddMinutes(1),
-                SigningCredentials = credential,
+                SigningCredentials = GetSigningCredential(),
 
                 Claims = new Dictionary<string, object>
                 {
