@@ -16,7 +16,7 @@ public class ClientAssertionService : IClientAssertionService
     }
 
     public Task<ClientAssertion?> GetClientAssertionAsync(
-      string clientName, TokenRequestParameters? parameters = null)
+      string? clientName = null, TokenRequestParameters? parameters = null)
     {
         if (clientName == "invoice")
         {
