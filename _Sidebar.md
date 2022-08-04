@@ -1,7 +1,8 @@
 ### Scenarios
 
-* [Worker Applications](worker-applications)
+* [Worker applications](worker-applications)
 * [Web applications](web-applications)
+* [Blazor Server applications](blazor-server)
 
 ### Advanced
 
