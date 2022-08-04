@@ -5,7 +5,7 @@ This means
 
 * you cannot use the `HttpContext` extension methods
 * you cannot use the ASP.NET authentication session to store tokens
-* you cannot use HTTP message handlers to automatically attach tokens to API calls
+* you cannot use HTTP message handlers from the HTTP factory to automatically attach tokens to API calls
 
 This document describes some workarounds. Also see the `BlazorServer` sample for the full source code.
 
