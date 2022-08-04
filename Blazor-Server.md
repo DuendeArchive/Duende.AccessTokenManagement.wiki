@@ -10,7 +10,7 @@ This means
 This document describes some workarounds. Also see the `BlazorServer` sample for the full source code.
 
 ### Token storage
-Since the tokens cannot be managed in the authentication session, you need to provide an alternative store like in-memory or a database. The OpenID Connect provides event from where you can get the initial tokens after authentication:
+Since the tokens cannot be managed in the authentication session, you need to provide an alternative store like in-memory or a database. The OpenID Connect handler provides an event from where you can get the initial tokens after authentication:
 
 ```cs
 public class OidcEvents : OpenIdConnectEvents
@@ -75,7 +75,7 @@ public class RemoteApiService
         var token = await _tokenManagementService.GetAccessTokenAsync(state.User);
 
         request.SetBearerToken(token.AccessToken);
-        return  await _client.SendAsync(request);
+        return await _client.SendAsync(request);
     }
 }
 ```
