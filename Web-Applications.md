@@ -1,5 +1,5 @@
 ## Overview
-This library automates all the tasks around token lifetime management for user-centric web applications.
+This library automates all the tasks around access token lifetime management for user-centric web applications.
 
 While many of the details can be customized, by default the following is assumed:
 
