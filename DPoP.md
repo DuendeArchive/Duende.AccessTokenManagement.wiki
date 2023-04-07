@@ -2,12 +2,11 @@
 
 # JSON Web Key configuration
 
-The main piece that your hosting application needs to concern itself with is how to obtain (and manage) the DPoP credential. This credential (and signing algorithm) will be either a "RS", "PS", or "ES", and needs to be in the form of a JSON Web Key (or JWK). Consult the specification for more details.
+The main piece that your hosting application needs to concern itself with is how to obtain (and manage) the DPoP credential. This credential (and signing algorithm) will be either a "RS", "PS", or "ES" style, and needs to be in the form of a JSON Web Key (or JWK). Consult the specification for more details.
 
 Creating a JWK in .NET is simple:
 
 ```cs
-// create and configure a DPoP JWK
 var rsaKey = new RsaSecurityKey(RSA.Create(2048));
 var jwkKey = JsonWebKeyConverter.ConvertFromSecurityKey(rsaKey);
 jwkKey.Alg = "PS256";
