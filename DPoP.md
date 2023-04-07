@@ -34,9 +34,6 @@ Similarly for an application using `AddClientCredentialsTokenManagement` it woul
 services.AddClientCredentialsTokenManagement()
    .AddClient("client_name", options =>
    {
-       options.TokenEndpoint = "https://demo.duendesoftware.com/connect/token"; 
-       // other client settings...
-
        options.DPoPJsonWebKey = jwk;
    });
 ```
