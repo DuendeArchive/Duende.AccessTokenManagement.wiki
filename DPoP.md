@@ -1,8 +1,8 @@
 [Duende.AccessTokenManagement](https://github.com/DuendeSoftware/Duende.AccessTokenManagement) supports [DPoP](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-dpop).
 
-# Key configuration
+# Key Configuration
 
-The main piece that your hosting application needs to concern itself with is how to obtain (and manage) the DPoP credential. This credential (and signing algorithm) will be either a "RS", "PS", or "ES" style, and needs to be in the form of a JSON Web Key (or JWK). Consult the specification for more details.
+The main piece that your hosting application needs to concern itself with is how to obtain (and manage) the DPoP credential. This credential (and signing algorithm) will be either a "RS", "PS", or "ES" style key, and needs to be in the form of a JSON Web Key (or JWK). Consult the specification for more details.
 
 Creating a JWK in .NET is simple:
 
