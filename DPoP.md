@@ -61,6 +61,6 @@ Once the library has obtained a DPoP bound access token for the client, then if 
 # Considerations
 
 A point to keep in mind when using DPoP and `AddOpenIdConnectAccessTokenManagement` is that the DPoP proof key is created per user session. 
-This proof key must be store somewhere, and the `AuthenticationProperties` used for OIDC and cookie session management is used.
+This proof key must be store somewhere, and the `AuthenticationProperties` used by both the OIDC and cookie handlers is what is used to store this key.
 This implies that the OIDC `state` parameter will increase in size, as well the resultant cookie that represents the user's session.
 The storage of each of these can be customized with the properties on the options `StateDataFormat` and `SessionStore` respectively.
