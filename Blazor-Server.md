@@ -20,7 +20,7 @@ builder.Services.AddOpenIdConnectAccessTokenManagement()
     .AddBlazorServerAccessTokenManagement<ServerSideTokenStore>();
 ```
 
-Once you've registered your token store, you need to use it. You initialize the token store with the `TokenValidated` event in the Open Connect handler:
+Once you've registered your token store, you need to use it. You initialize the token store with the `TokenValidated` event in the OpenID Connect handler:
 
 ```cs
 public class OidcEvents : OpenIdConnectEvents
