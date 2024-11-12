@@ -1,3 +1,6 @@
+> [!IMPORTANT]  
+> Documentation for Duende.AccessTokenManagement has moved [here](https://docs.duendesoftware.com/foss/accesstokenmanagement/).
+
 ## Overview
 This library automates all the tasks around access token lifetime management for user-centric web applications.
 

@@ -1,3 +1,6 @@
+> [!IMPORTANT]  
+> Documentation for Duende.AccessTokenManagement has moved [here](https://docs.duendesoftware.com/foss/accesstokenmanagement/).
+
 The most common way to use the access token management for machine to machine communication is described [here](worker-applications) - however you may want to customize certain aspects of it - here's what you can do.
 
 ### Client options

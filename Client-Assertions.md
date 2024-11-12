@@ -1,3 +1,6 @@
+> [!IMPORTANT]  
+> Documentation for Duende.AccessTokenManagement has moved [here](https://docs.duendesoftware.com/foss/accesstokenmanagement/).
+ 
 If your token client is using a client assertion instead of a shared secret, you can provide the assertion in two ways
 
 * use the request parameter mechanism to pass a client assertion to the management

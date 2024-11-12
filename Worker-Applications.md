@@ -1,3 +1,6 @@
+> [!IMPORTANT]  
+> Documentation for Duende.AccessTokenManagement has moved [here](https://docs.duendesoftware.com/foss/accesstokenmanagement/).
+
 ## Overview
 A common scenario in worker applications or background tasks (or really any demon-style applications) is to call APIs using an OAuth token obtained via the client credentials flow.
 

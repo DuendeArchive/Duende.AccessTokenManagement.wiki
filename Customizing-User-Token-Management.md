@@ -1,3 +1,6 @@
+> [!IMPORTANT]  
+> Documentation for Duende.AccessTokenManagement has moved [here](https://docs.duendesoftware.com/foss/accesstokenmanagement/).
+
 The most common way to use the access token management for interactive web applications is described [here](web-applications) - however you may want to customise certain aspects of it - here's what you can do.
 
 ### General options

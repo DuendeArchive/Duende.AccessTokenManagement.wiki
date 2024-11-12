@@ -1,3 +1,6 @@
+> [!IMPORTANT]  
+> Documentation for Duende.AccessTokenManagement has moved [here](https://docs.duendesoftware.com/foss/accesstokenmanagement/).
+
 ### Overview
 
 This library provides automatic access token management features for .NET worker and ASP.NET Core web applications
